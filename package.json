@@ -1,26 +1,38 @@
 {
-  "name": "glassmorph",
-  "version": "0.1.0",
+  "name": "take-a-glass-monorepo",
   "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+  "description": "Physically-based liquid glass for the web.",
+  "license": "MIT",
+  "packageManager": "npm@11.11.0",
+  "engines": {
+    "node": ">=22"
   },
-  "dependencies": {
-    "next": "16.4.6",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev --filter=@takeaglass/web...",
+    "build": "turbo run build",
+    "build:packages": "turbo run build --filter=./packages/*",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "check": "npm run format:check && turbo run lint typecheck test build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "clean": "turbo run clean && rm -rf node_modules .turbo",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "turbo run build --filter=./packages/* && changeset publish",
+    "lint:packages": "publint packages/core && publint packages/react && attw --pack packages/core --profile esm-only && attw --pack packages/react --profile esm-only"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.4.6",
-    "tailwindcss": "4.3.3",
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@changesets/cli": "^3.1.0",
+    "prettier": "^3.10.1",
+    "publint": "^0.3.25",
+    "turbo": "^2.11.13",
     "typescript": "^5"
   }
 }

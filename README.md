@@ -1,26 +1,26 @@
-# glassmorph
+# Take a Glass
 
-Real liquid glass for React. Not a `blur()` with a border: the backdrop is **refracted** through a physically-based lens profile, with specular rim highlights and optional chromatic dispersion.
+Real liquid glass for the web. Not a `blur()` with a border: the backdrop is **refracted** through a physically-based lens profile, with specular rim highlights and optional chromatic dispersion.
+
+[![CI](https://github.com/wcksnrdn/takeaglass/actions/workflows/ci.yml/badge.svg)](https://github.com/wcksnrdn/takeaglass/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@takeaglass/react.svg)](https://www.npmjs.com/package/@takeaglass/react)
+[![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
 - 🫧 Refraction computed from a convex squircle rim + Snell's law
-- ✨ Directional specular highlight (works in every browser)
+- ✨ Directional specular highlight that works in every browser
 - 🌈 Optional chromatic aberration
-- 📦 Zero dependencies besides React 19. Copy the folder, own the code.
-
-## Install
+- ⚛️ React 19, server-rendering safe, zero runtime dependencies
 
 ```bash
-npx degit wcksnrdn/glassmorph/components/liquid-glass components/liquid-glass
+npm install @takeaglass/react
 ```
-
-## Usage
 
 ```tsx
 "use client";
 
-import { GlassButton, GlassCard, LiquidGlass } from "@/components/liquid-glass";
+import { GlassButton, GlassCard, LiquidGlass } from "@takeaglass/react";
 
-export function Example() {
+export function NowPlaying() {
   return (
     <GlassCard style={{ width: 360 }}>
       <h2>Now playing</h2>
@@ -35,66 +35,69 @@ export function Example() {
 </LiquidGlass>;
 ```
 
-### Components
+## Packages
 
-| Component        | What it is                                                      |
-| ---------------- | --------------------------------------------------------------- |
-| `LiquidGlass`    | The primitive. Polymorphic (`as`), works on any element.        |
-| `GlassButton`    | Pill button with press/hover spring and pointer sheen.          |
-| `GlassCard`      | Container with a thick, lens-like rim.                          |
-| `GlassSwitch`    | iOS-style switch; the thumb turns into a lens while pressed.    |
-| `GlassSegmented` | Tab bar / filter with a sliding selection.                      |
+| Package                                 | Description                                                                                      |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| [`@takeaglass/react`](./packages/react) | React components: `LiquidGlass`, `GlassButton`, `GlassCard`, `GlassSwitch`, `GlassSegmented`.    |
+| [`@takeaglass/core`](./packages/core)   | Framework-agnostic physics and map generation. Build bindings for other frameworks on top of it. |
 
-### Props
+## Props
 
-| Prop         | Default                  | Description                                              |
-| ------------ | ------------------------ | -------------------------------------------------------- |
-| `radius`     | `28`                     | Corner radius in px. `999` for a pill.                   |
-| `bezel`      | `22`                     | Width of the curved rim. Only the rim bends light.       |
-| `refraction` | `36`                     | Max backdrop displacement in px. Negative inverts.       |
-| `blur`       | `1.5`                    | Frost, in px.                                            |
-| `saturation` | `1.6`                    | Backdrop saturation multiplier.                          |
-| `specular`   | `0.85`                   | Rim highlight strength, 0 – 1.                           |
-| `chromatic`  | `0`                      | RGB split at the rim, 0 – 1. Costs 3× the filter work.   |
-| `tint`       | `rgba(255,255,255,0.06)` | Any CSS colour laid over the glass.                      |
-| `lightAngle` | `-45`                    | Light direction in degrees. `0` = top, `90` = right.     |
-| `shadow`     | `true`                   | Soft drop shadow.                                        |
-| `glow`       | `false`                  | Pointer-following sheen.                                 |
-
-## How it works
-
-1. **Lens model.** Each element is a slab with a convex squircle rim (`bezel`) around a flat centre.
-2. **Refraction.** For each rim pixel we take the rounded-rect SDF for distance + normal, read the surface slope, refract a straight-down view ray with Snell's law (n = 1.5) and store the bend as a 2D vector in the R/G channels of a displacement map (`maps.ts`).
-3. **Filter.** An SVG filter (`feImage` → `feDisplacementMap` → `feColorMatrix`) is applied with `backdrop-filter: url(#id)`. Chromatic mode runs the displacement once per colour channel with slightly different strengths.
-4. **Specular.** A second generated image adds a rim light, brightest where the edge faces `lightAngle`.
-
-Maps are regenerated on resize (ResizeObserver) and cached by shape.
+| Prop         | Default                  | Description                                            |
+| ------------ | ------------------------ | ------------------------------------------------------ |
+| `radius`     | `28`                     | Corner radius in px. `999` for a pill.                 |
+| `bezel`      | `22`                     | Width of the curved rim. Only the rim bends light.     |
+| `refraction` | `36`                     | Max backdrop displacement in px. Negative inverts.     |
+| `blur`       | `1.5`                    | Frost, in px.                                          |
+| `saturation` | `1.6`                    | Backdrop saturation multiplier.                        |
+| `specular`   | `0.85`                   | Rim highlight strength, 0 – 1.                         |
+| `chromatic`  | `0`                      | RGB split at the rim, 0 – 1. Costs 3× the filter work. |
+| `tint`       | `rgba(255,255,255,0.06)` | Any CSS colour laid over the glass.                    |
+| `lightAngle` | `-45`                    | Light direction in degrees. `0` = top, `90` = right.   |
+| `shadow`     | `true`                   | Soft drop shadow.                                      |
+| `glow`       | `false`                  | Pointer-following sheen.                               |
+| `as`         | `"div"`                  | Element or component to render.                        |
 
 ## Browser support
 
-| Browser                          | Result                              |
-| -------------------------------- | ----------------------------------- |
-| Chrome, Edge, Arc, Brave, Opera  | Full refraction + specular          |
-| Safari, Firefox                  | Frosted fallback + specular rim     |
+| Browser                         | Result                          |
+| ------------------------------- | ------------------------------- |
+| Chrome, Edge, Arc, Brave, Opera | Full refraction + specular      |
+| Safari, Firefox                 | Frosted fallback + specular rim |
 
 Only Chromium supports SVG filters inside `backdrop-filter` today. Detection is automatic.
 
-## Tips
+## How it works
 
-- Glass needs something to bend. Put it over imagery, colour or text, not flat fills.
-- Don't stack glass on glass: an element with a backdrop filter only sees what is inside it.
-- Keep `bezel` under about a third of the shortest side so the centre stays clear.
-- Each instance is a GPU filter. Dozens are fine; hundreds in a scrolling list are not.
+See [docs/architecture.md](./docs/architecture.md) for the full pipeline. In short: each element is modelled as a slab with a curved rim; for every rim pixel a view ray is refracted with Snell's law, the bend is baked into a displacement map, and an SVG `feDisplacementMap` filter applied through `backdrop-filter` bends whatever is behind the element.
 
-## Developing the site
+## Repository layout
 
-```bash
-npm install
-npm run dev
+```
+.
+├── apps/
+│   └── web/                  # Landing page & playground (Next.js 16, App Router)
+│       └── src/
+│           ├── app/          # Routes, metadata, OG image, sitemap, robots
+│           ├── components/   # Shared UI: layout/ (header, footer) and ui/ (primitives)
+│           ├── features/     # One folder per page section: hero, showcase, playground, …
+│           ├── config/       # Site-wide constants
+│           └── hooks/
+├── packages/
+│   ├── core/                 # @takeaglass/core — physics & maps, no framework
+│   ├── react/                # @takeaglass/react — components & hooks
+│   ├── tsconfig/             # Shared TypeScript presets
+│   └── eslint-config/        # Shared ESLint config for packages
+├── docs/                     # Architecture & decisions
+├── .changeset/               # Pending release notes
+└── .github/                  # CI, release, issue & PR templates
 ```
 
-The landing page lives in `app/` and `components/site/`. The library is `components/liquid-glass/`.
+## Contributing
+
+Contributions are welcome. Read [CONTRIBUTING.md](./CONTRIBUTING.md) to get set up — it takes one command.
 
 ## License
 
-MIT
+[MIT](./LICENSE)
