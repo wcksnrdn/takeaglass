@@ -1,6 +1,6 @@
 "use client";
 
-import { GlassButton, LiquidGlass } from "@takeaglass/react";
+import { LiquidGlass } from "@takeaglass/react";
 import { GitHubIcon } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/logo";
 import { site } from "@/config/site";
@@ -22,10 +22,10 @@ export function SiteHeader() {
         bezel={18}
         refraction={22}
         blur={3}
-        tint="rgba(20, 20, 28, 0.28)"
+        tint="rgba(18, 18, 20, 0.35)"
         className="pointer-events-auto flex h-14 w-full max-w-3xl items-center gap-1 pl-5 pr-2"
       >
-        <a href="#top" className="mr-auto flex items-center gap-2 text-[15px] font-semibold tracking-tight">
+        <a href="#top" className="mr-auto flex items-center gap-2 text-[15px] font-medium tracking-tight">
           <Logo />
           {site.name}
         </a>
@@ -40,16 +40,16 @@ export function SiteHeader() {
             </a>
           ))}
         </div>
-        <GlassButton
-          size="sm"
-          tint="rgba(255,255,255,0.1)"
+        <a
+          href={site.repo}
+          target="_blank"
+          rel="noopener noreferrer"
           aria-label="GitHub repository"
-          onClick={() => window.open(site.repo, "_blank", "noopener")}
-          className="ml-1"
+          className="ml-1 flex h-9 items-center gap-2 rounded-full px-3 text-sm text-muted transition-colors hover:bg-white/5 hover:text-foreground"
         >
           <GitHubIcon size={16} />
-          <span className="hidden sm:inline">Star</span>
-        </GlassButton>
+          <span className="hidden sm:inline">GitHub</span>
+        </a>
       </LiquidGlass>
     </div>
   );

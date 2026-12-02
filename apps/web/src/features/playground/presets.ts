@@ -20,12 +20,12 @@ export const presets = {
     width: 240,
     height: 240,
     radius: 120,
-    bezel: 64,
-    refraction: 72,
+    bezel: 48,
+    refraction: 56,
     blur: 0,
-    saturation: 1.4,
+    saturation: 1.2,
     specular: 1,
-    chromatic: 0.35,
+    chromatic: 0.1,
     tint: 0.02,
     lightAngle: -45,
   },
@@ -38,7 +38,7 @@ export const presets = {
     blur: 1.5,
     saturation: 1.6,
     specular: 0.85,
-    chromatic: 0.15,
+    chromatic: 0.08,
     tint: 0.06,
     lightAngle: -45,
   },
@@ -96,9 +96,9 @@ export const controls: ControlSpec[] = [
 ];
 
 export const wallpapers: { value: WallpaperVariant; label: string }[] = [
-  { value: "stripes", label: "Stripes" },
+  { value: "lines", label: "Lines" },
+  { value: "dusk", label: "Dusk" },
   { value: "type", label: "Type" },
   { value: "paper", label: "Paper" },
-  { value: "sunset", label: "Sunset" },
-  { value: "aurora", label: "Aurora" },
+  { value: "ember", label: "Ember" },
 ];

@@ -13,7 +13,7 @@ export function Player() {
         <div
           aria-hidden
           className="size-16 shrink-0 rounded-2xl shadow-lg"
-          style={{ background: "conic-gradient(from 210deg, #ff6b6b, #ffd166, #06d6a0, #4cc9f0, #b388ff, #ff6b6b)" }}
+          style={{ background: "conic-gradient(from 210deg, #0f3f3c, #2d7d72, #8fbfae, #e4eadf, #0f3f3c)" }}
         />
         <div className="min-w-0">
           <div className="truncate font-semibold">Refraction (Extended Mix)</div>

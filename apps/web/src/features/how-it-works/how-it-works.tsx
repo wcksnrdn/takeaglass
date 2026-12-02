@@ -1,5 +1,5 @@
 import { CodeBlock } from "@/components/ui/code-block";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { Accent, SectionHeading } from "@/components/ui/section-heading";
 import { LiveMap } from "./live-map";
 import { ProfileDiagram } from "./profile-diagram";
 
@@ -40,7 +40,11 @@ export function HowItWorks() {
     <section id="how" className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-28">
       <SectionHeading
         eyebrow="How it works"
-        title="Physics first, then pixels."
+        title={
+          <>
+            Physics first, <Accent>then pixels.</Accent>
+          </>
+        }
         body="Most “glass” on the web is a blur with a border. Real glass refracts. Here's the whole pipeline — it's small enough to read in one sitting."
       />
       <ol className="mt-14 grid gap-6 lg:grid-cols-3">

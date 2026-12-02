@@ -5,6 +5,8 @@ export const alt = site.title;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+const bands = ["#141f45", "#1d2f66", "#2b4590", "#4a68b8", "#c98a72", "#efc9a8"];
+
 export default function OpengraphImage() {
   return new ImageResponse(
     <div
@@ -12,30 +14,43 @@ export default function OpengraphImage() {
         width: "100%",
         height: "100%",
         display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        padding: 96,
-        color: "#f5f5f7",
-        background:
-          "radial-gradient(circle at 18% 30%, #5b3bff 0, transparent 42%), radial-gradient(circle at 85% 20%, #ff2e8a 0, transparent 40%), radial-gradient(circle at 60% 100%, #00c2ff 0, transparent 45%), #07070b",
+        position: "relative",
+        background: "linear-gradient(#070b1d, #18264f)",
+        color: "#f2f1ee",
       }}
     >
-      <div style={{ fontSize: 30, opacity: 0.7, letterSpacing: -0.5 }}>{site.name}</div>
-      <div style={{ fontSize: 104, fontWeight: 700, lineHeight: 1, letterSpacing: -4, marginTop: 24 }}>
-        Glass that actually bends light.
+      {bands.map((color, i) => (
+        <div
+          key={color}
+          style={{
+            position: "absolute",
+            left: -200,
+            right: -200,
+            top: 250 + i * 62,
+            height: 900,
+            borderRadius: "50%",
+            background: color,
+            transform: `rotate(${i % 2 ? -3 : 2}deg)`,
+          }}
+        />
+      ))}
+      <div style={{ display: "flex", flexDirection: "column", padding: 88, position: "relative" }}>
+        <div style={{ fontSize: 28, opacity: 0.7 }}>{site.name}</div>
+        <div style={{ fontSize: 96, fontWeight: 500, letterSpacing: -4, lineHeight: 1, marginTop: 20 }}>
+          Glass that bends light.
+        </div>
       </div>
-      <div style={{ fontSize: 32, opacity: 0.7, marginTop: 36 }}>Refraction · specular rims · chromatic dispersion</div>
       <div
         style={{
           position: "absolute",
-          right: 90,
-          bottom: 70,
-          width: 220,
-          height: 220,
-          borderRadius: 220,
-          border: "2px solid rgba(255,255,255,0.6)",
-          background: "rgba(255,255,255,0.08)",
-          boxShadow: "inset 0 2px 0 rgba(255,255,255,0.6), 0 30px 60px rgba(0,0,0,0.4)",
+          right: 120,
+          top: 250,
+          width: 240,
+          height: 240,
+          borderRadius: 240,
+          border: "1.5px solid rgba(255,255,255,0.55)",
+          background: "rgba(255,255,255,0.06)",
+          boxShadow: "inset 0 2px 0 rgba(255,255,255,0.5), 0 30px 60px rgba(0,0,0,0.35)",
         }}
       />
     </div>,

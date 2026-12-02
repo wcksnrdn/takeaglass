@@ -3,7 +3,7 @@
 import { GlassButton, GlassSegmented, GlassSwitch, LiquidGlass } from "@takeaglass/react";
 import { useState } from "react";
 import { MoonIcon, SparkIcon, WifiIcon } from "@/components/ui/icons";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { Accent, SectionHeading } from "@/components/ui/section-heading";
 import { Player } from "./player";
 import { QuickToggle } from "./quick-toggle";
 import { Tile } from "./tile";
@@ -14,14 +14,18 @@ export function Showcase() {
     <section id="components" className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-28">
       <SectionHeading
         eyebrow="Components"
-        title="Buttons, panels and controls — all real glass."
+        title={
+          <>
+            Buttons, panels and controls. <Accent>All real glass.</Accent>
+          </>
+        }
         body="Every piece is built on one primitive, LiquidGlass. Drop it on any element and the backdrop bends at the rim, catches a highlight and stays crisp in the middle."
       />
 
       <div className="mt-14 grid gap-x-6 gap-y-10 md:grid-cols-6">
         <Tile
           className="md:col-span-4"
-          wallpaper="sunset"
+          wallpaper="tide"
           title="GlassCard"
           tag="<GlassCard />"
           description="Panels, sheets and widgets with a thick, lens-like rim."
@@ -39,19 +43,19 @@ export function Showcase() {
 
         <Tile
           className="md:col-span-2"
-          wallpaper="stripes"
+          wallpaper="ember"
           title="GlassButton"
           tag="<GlassButton />"
           description="Pill buttons that squish on press."
         >
           <div className="flex flex-col items-center gap-4">
-            <GlassButton size="lg" tint="rgba(255,255,255,0.1)" style={{ textShadow: "0 1px 8px rgba(0,0,0,.35)" }}>
+            <GlassButton size="lg" tint="rgba(255,255,255,0.08)">
               Get started
             </GlassButton>
-            <GlassButton size="md" tint="rgba(0,0,0,0.12)" style={{ textShadow: "0 1px 8px rgba(0,0,0,.35)" }}>
+            <GlassButton size="md" tint="rgba(20,8,6,0.16)">
               Secondary
             </GlassButton>
-            <GlassButton size="sm" tint="rgba(255,255,255,0.1)" style={{ textShadow: "0 1px 8px rgba(0,0,0,.35)" }}>
+            <GlassButton size="sm" tint="rgba(255,255,255,0.08)">
               Small
             </GlassButton>
           </div>
@@ -68,8 +72,9 @@ export function Showcase() {
             aria-label="Material"
             value={tab}
             onValueChange={setTab}
-            tint="rgba(12,12,16,0.62)"
-            blur={3}
+            tint="rgba(18,16,14,0.62)"
+            blur={5}
+            className="text-[#f2ede2]"
             options={[
               { value: "glass", label: "Glass" },
               { value: "frost", label: "Frost" },
@@ -96,7 +101,7 @@ export function Showcase() {
             {["Liquid mode", "Chromatic edges", "Reduce motion"].map((label, i) => (
               <label key={label} className="flex items-center justify-between gap-4 rounded-2xl px-3 py-2.5">
                 <span className="text-sm font-medium">{label}</span>
-                <GlassSwitch defaultChecked={i < 2} aria-label={label} />
+                <GlassSwitch defaultChecked={i < 2} aria-label={label} color="#2f6b4f" />
               </label>
             ))}
           </LiquidGlass>

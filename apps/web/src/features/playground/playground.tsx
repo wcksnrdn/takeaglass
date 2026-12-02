@@ -5,7 +5,7 @@ import { GlassSegmented, useSvgBackdropSupport } from "@takeaglass/react";
 import { useDeferredValue, useMemo, useState } from "react";
 import { CodeBlock } from "@/components/ui/code-block";
 import { DraggableGlass } from "@/components/ui/draggable-glass";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { Accent, SectionHeading } from "@/components/ui/section-heading";
 import { Wallpaper, type WallpaperVariant } from "@/components/ui/wallpaper";
 import { useMounted } from "@/hooks/use-mounted";
 import { MapPreview } from "./map-preview";
@@ -15,7 +15,7 @@ import { round, toCode } from "./to-code";
 export function Playground() {
   const [preset, setPreset] = useState<PresetKey>("lens");
   const [params, setParams] = useState<GlassParams>(presets.lens);
-  const [wallpaper, setWallpaper] = useState<WallpaperVariant>("stripes");
+  const [wallpaper, setWallpaper] = useState<WallpaperVariant>("lines");
   const supported = useSvgBackdropSupport();
   const mounted = useMounted();
   // Regenerating the maps is the expensive part; let the sliders stay smooth.
@@ -43,12 +43,16 @@ export function Playground() {
     <section id="playground" className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-28">
       <SectionHeading
         eyebrow="Playground"
-        title="Tune the glass, copy the code."
+        title={
+          <>
+            Tune the glass, <Accent>copy the code.</Accent>
+          </>
+        }
         body="Drag the glass over different backdrops and push the sliders. Bezel decides how wide the curved rim is, refraction how hard it bends."
       />
 
       {mounted && !supported && (
-        <p className="mt-8 rounded-2xl border border-amber-300/20 bg-amber-300/5 px-4 py-3 text-sm text-amber-100/90">
+        <p className="mt-8 rounded-2xl border border-line bg-panel px-4 py-3 text-sm text-muted">
           Your browser can&apos;t use SVG filters as a backdrop (only Chromium can, for now), so you&apos;re seeing the
           frosted fallback. Open this page in Chrome, Edge, Arc or Brave to see the refraction.
         </p>

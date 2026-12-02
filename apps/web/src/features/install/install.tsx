@@ -1,5 +1,5 @@
 import { CodeBlock } from "@/components/ui/code-block";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { Accent, SectionHeading } from "@/components/ui/section-heading";
 import { browserSupport, installCode, propRows, tips, usageCode } from "./content";
 
 export function Install() {
@@ -7,7 +7,11 @@ export function Install() {
     <section id="install" className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-28">
       <SectionHeading
         eyebrow="Install"
-        title="One package. Zero dependencies."
+        title={
+          <>
+            One package. <Accent>Zero dependencies.</Accent>
+          </>
+        }
         body="Works anywhere React 19 renders in a browser — Next.js, Vite, Remix. Server rendering is safe: glass hydrates into refraction on the client."
       />
 
@@ -37,7 +41,7 @@ export function Install() {
               <tbody>
                 {propRows.map(([name, def, desc]) => (
                   <tr key={name} className="border-t border-line">
-                    <td className="px-4 py-2.5 font-mono text-[13px] text-[#cfe0ff]">{name}</td>
+                    <td className="px-4 py-2.5 font-mono text-[13px] text-foreground">{name}</td>
                     <td className="px-4 py-2.5 font-mono text-[13px] whitespace-nowrap text-subtle">{def}</td>
                     <td className="px-4 py-2.5 text-muted">{desc}</td>
                   </tr>
@@ -52,8 +56,8 @@ export function Install() {
               {browserSupport.map(({ browser, result, full }) => (
                 <li key={browser} className="flex items-center justify-between gap-4">
                   <span className="text-muted">{browser}</span>
-                  <span className={`flex items-center gap-2 ${full ? "text-emerald-300" : "text-amber-200/80"}`}>
-                    <span className={`size-1.5 rounded-full ${full ? "bg-emerald-400" : "bg-amber-300"}`} />
+                  <span className={`flex items-center gap-2 ${full ? "text-foreground" : "text-muted"}`}>
+                    <span className={`size-1.5 rounded-full ${full ? "bg-[#7fb69a]" : "bg-[#d2a86a]"}`} />
                     {result}
                   </span>
                 </li>

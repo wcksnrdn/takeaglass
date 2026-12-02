@@ -50,11 +50,11 @@ export function ProfileDiagram() {
     >
       <defs>
         <linearGradient id="hw-glass" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#9ec5ff" stopOpacity="0.35" />
-          <stop offset="1" stopColor="#9ec5ff" stopOpacity="0.08" />
+          <stop offset="0" stopColor="#f2f1ee" stopOpacity="0.22" />
+          <stop offset="1" stopColor="#f2f1ee" stopOpacity="0.04" />
         </linearGradient>
       </defs>
-      <path d={glassPath} fill="url(#hw-glass)" stroke="#cfe0ff" strokeOpacity="0.7" strokeWidth="1.2" />
+      <path d={glassPath} fill="url(#hw-glass)" stroke="#f2f1ee" strokeOpacity="0.7" strokeWidth="1.2" />
       <line
         x1={left + bezel}
         y1={top - 8}
@@ -78,7 +78,7 @@ export function ProfileDiagram() {
         flat centre
       </text>
       {rays.map((r) => (
-        <g key={r.x} stroke={r.bent ? "#ffb3c7" : "#ffffff"} strokeOpacity={r.bent ? 0.9 : 0.45} strokeWidth="1.2">
+        <g key={r.x} stroke={r.bent ? "#e8b48c" : "#ffffff"} strokeOpacity={r.bent ? 0.9 : 0.45} strokeWidth="1.2">
           <line x1={r.x} y1={4} x2={r.x} y2={r.y} />
           <line x1={r.x} y1={r.y} x2={r.x2} y2={r.y2} />
         </g>

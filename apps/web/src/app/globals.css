@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #07070b;
-  --foreground: #f5f5f7;
-  --muted: rgba(245, 245, 247, 0.62);
-  --subtle: rgba(245, 245, 247, 0.4);
-  --line: rgba(255, 255, 255, 0.09);
-  --panel: rgba(255, 255, 255, 0.035);
+  --background: #0b0b0c;
+  --foreground: #f2f1ee;
+  --muted: rgba(242, 241, 238, 0.6);
+  --subtle: rgba(242, 241, 238, 0.38);
+  --line: rgba(255, 255, 255, 0.08);
+  --panel: rgba(255, 255, 255, 0.025);
   color-scheme: dark;
 }
 
@@ -19,6 +19,7 @@
   --color-panel: var(--panel);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-instrument-serif);
 }
 
 html {
@@ -32,93 +33,54 @@ body {
 }
 
 ::selection {
-  background: rgba(130, 170, 255, 0.35);
+  background: rgba(242, 241, 238, 0.22);
 }
 
 /* -------------------------------------------------------------------------- */
 /*                                 Wallpapers                                 */
-/* Busy, high-contrast backdrops: refraction is only visible when there is   */
-/* detail behind the glass to bend.                                           */
+/* Glass needs detail to bend, so every backdrop has crisp edges — but in a  */
+/* calm, limited palette. Wave wallpapers are SVG (see wallpaper.tsx).       */
 /* -------------------------------------------------------------------------- */
 
-.wp-aurora {
-  background:
-    radial-gradient(60% 50% at 20% 30%, #3b2bff55, transparent 70%),
-    radial-gradient(50% 60% at 85% 20%, #ff2e8a44, transparent 70%),
-    radial-gradient(70% 50% at 60% 95%, #00c2ff40, transparent 70%), #08080f;
-}
-
-.wp-grid-lines {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 85%);
-}
-
-.blob {
+/* Film grain keeps large flat areas from looking digital. */
+.grain::after {
+  content: "";
   position: absolute;
-  border-radius: 999px;
-  filter: blur(28px);
-  will-change: transform;
-  animation: drift 22s ease-in-out infinite alternate;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-@keyframes drift {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(6vw, -4vh, 0) scale(1.15);
-  }
-  100% {
-    transform: translate3d(-4vw, 5vh, 0) scale(0.92);
-  }
-}
-
-.wp-stripes {
-  background: repeating-linear-gradient(
-    115deg,
-    #ff5f6d 0 26px,
-    #ffc371 26px 52px,
-    #47e5bc 52px 78px,
-    #3a86ff 78px 104px,
-    #8338ec 104px 130px
+.wp-lines {
+  background-color: #141413;
+  background-image: repeating-linear-gradient(
+    112deg,
+    transparent 0 15px,
+    rgba(236, 230, 216, 0.75) 15px 16.5px,
+    transparent 16.5px 24px
   );
 }
 
+.wp-type {
+  background: radial-gradient(120% 90% at 30% 20%, #23201c, #121110 70%);
+}
+
 .wp-paper {
-  background-color: #f3f0e8;
+  background-color: #eeebe3;
   background-image:
-    radial-gradient(circle at 25% 35%, #ff6b3d 0 70px, transparent 71px),
-    radial-gradient(circle at 72% 62%, #2f6bff 0 90px, transparent 91px),
-    radial-gradient(circle at 55% 18%, #ffd23f 0 42px, transparent 43px),
-    linear-gradient(rgba(0, 0, 0, 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.12) 1px, transparent 1px);
+    radial-gradient(circle at 28% 38%, #c8553d 0 74px, transparent 75px),
+    radial-gradient(circle at 70% 60%, #2f4858 0 96px, transparent 97px),
+    radial-gradient(circle at 54% 22%, #d9a441 0 40px, transparent 41px),
+    linear-gradient(rgba(20, 20, 20, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 20, 20, 0.1) 1px, transparent 1px);
   background-size:
     100% 100%,
     100% 100%,
     100% 100%,
     24px 24px,
     24px 24px;
-}
-
-.wp-sunset {
-  background:
-    radial-gradient(circle at 50% 62%, #ffe29a 0 70px, #ff9f68 71px 120px, transparent 121px),
-    linear-gradient(180deg, #1b1035 0%, #6a2c70 40%, #f0626e 70%, #ffb26b 100%);
-}
-
-.wp-sunset::after {
-  content: "";
-  position: absolute;
-  inset: 62% 0 0 0;
-  background: repeating-linear-gradient(180deg, #1b1035 0 6px, transparent 6px 18px);
-  opacity: 0.85;
-}
-
-.wp-type {
-  background: #0f0f12;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -186,8 +148,5 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .blob {
-    animation: none;
   }
 }
