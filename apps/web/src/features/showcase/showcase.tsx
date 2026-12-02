@@ -30,9 +30,9 @@ export function Showcase() {
           tag="<GlassCard />"
           description="Panels, sheets and widgets with a thick, lens-like rim."
         >
-          <div className="flex flex-col items-center gap-5 sm:flex-row">
+          <div className="flex flex-col items-center gap-6 sm:flex-row">
             <Player />
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid shrink-0 grid-cols-[repeat(2,92px)] gap-3">
               <QuickToggle icon={<WifiIcon size={22} />} label="Wi-Fi" defaultOn />
               <QuickToggle icon={<MoonIcon size={22} />} label="Focus" />
               <QuickToggle icon={<SparkIcon size={22} />} label="Glow" />
