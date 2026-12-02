@@ -1,4 +1,5 @@
 import { GlassCard } from "@takeaglass/react";
+import type { CSSProperties } from "react";
 import { MoonIcon } from "@/components/ui/icons";
 
 const hours = [
@@ -9,7 +10,7 @@ const hours = [
   ["23", "17°"],
 ];
 
-export function WeatherWidget({ className }: { className?: string }) {
+export function WeatherWidget({ className, style }: { className?: string; style?: CSSProperties }) {
   return (
     <GlassCard
       radius={30}
@@ -18,7 +19,7 @@ export function WeatherWidget({ className }: { className?: string }) {
       chromatic={0.12}
       tint="rgba(255,255,255,0.05)"
       className={className}
-      style={{ padding: 20, width: 236 }}
+      style={{ padding: 20, width: 236, ...style }}
     >
       <div className="flex items-start justify-between">
         <div>

@@ -1,10 +1,10 @@
 "use client";
 
 import { LiquidGlass } from "@takeaglass/react";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { PauseIcon, PlayIcon, SkipIcon } from "@/components/ui/icons";
 
-export function MiniPlayer({ className }: { className?: string }) {
+export function MiniPlayer({ className, style }: { className?: string; style?: CSSProperties }) {
   const [playing, setPlaying] = useState(true);
   return (
     <LiquidGlass
@@ -13,6 +13,7 @@ export function MiniPlayer({ className }: { className?: string }) {
       refraction={30}
       tint="rgba(255,255,255,0.05)"
       className={`flex h-[68px] w-[316px] items-center gap-3 pr-3 pl-2.5 ${className ?? ""}`}
+      style={style}
     >
       <div
         aria-hidden

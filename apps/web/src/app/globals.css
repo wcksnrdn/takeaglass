@@ -145,7 +145,28 @@ body {
   border-radius: 4px;
 }
 
+/* Hero stage: glass surfaces settle in when switching tabs. */
+@keyframes stage-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* `backwards`, not `both`: after settling, hover/press transforms must apply again. */
+.stage-in {
+  animation: stage-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .stage-in {
+    animation: none;
+  }
+
   html {
     scroll-behavior: auto;
   }

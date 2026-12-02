@@ -88,7 +88,7 @@ const TYPE_LINES = [
 
 function EditorialType() {
   return (
-    <div className="flex h-full flex-col justify-center gap-2 px-8 font-serif leading-[1.05] text-[#e9e2d3]">
+    <div className="flex h-full flex-col items-center justify-center gap-2 px-8 font-serif leading-[1.05] text-[#e9e2d3]">
       {Array.from({ length: 11 }, (_, i) => (
         <div
           key={i}
