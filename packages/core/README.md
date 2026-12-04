@@ -1,6 +1,6 @@
 # @takeaglass/core
 
-Framework-agnostic building blocks for liquid glass. Most people want [`@takeaglass/react`](../react) instead; use this package to build bindings for another framework or to render maps yourself.
+Framework-agnostic building blocks for liquid glass. Most people want [`@takeaglass/react`](https://www.npmjs.com/package/@takeaglass/react) instead; use this package to build bindings for another framework or to render maps yourself.
 
 ```bash
 npm install @takeaglass/core
@@ -18,6 +18,10 @@ npm install @takeaglass/core
 | `refractionProfile(ior?)`                     | any         | Normalised bend across the rim, from Snell's law.                      |
 | `glassDefaults`                               | any         | Default visual options.                                                |
 
+## How it works
+
+The pipeline and design decisions are documented in [docs/architecture.md](https://github.com/wcksnrdn/takeaglass/blob/main/docs/architecture.md).
+
 ## License
 
-MIT
+[MIT](https://github.com/wcksnrdn/takeaglass/blob/main/LICENSE)
