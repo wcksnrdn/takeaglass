@@ -49,7 +49,7 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 
 ## Releasing (maintainers)
 
-Merging to `main` with pending changesets opens a "Version Packages" PR. Merging that PR publishes to npm with provenance. The `NPM_TOKEN` repository secret must be set.
+Merging to `main` with pending changesets opens a "Version Packages" PR. Merging that PR publishes to npm with provenance through [trusted publishing](https://docs.npmjs.com/trusted-publishers): each package trusts `.github/workflows/release.yml` in `wcksnrdn/takeaglass`, so no npm token is stored in the repository.
 
 ## Code of conduct
 
