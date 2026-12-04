@@ -1,6 +1,6 @@
 {
   "name": "@takeaglass/react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Real liquid glass for React: refraction, specular rims and chromatic dispersion.",
   "license": "MIT",
   "author": "wcksnrdn",
@@ -46,7 +46,7 @@
     "clean": "rm -rf dist .turbo coverage"
   },
   "dependencies": {
-    "@takeaglass/core": "^0.1.0"
+    "@takeaglass/core": "^0.1.1"
   },
   "peerDependencies": {
     "react": "^19.0.0",
