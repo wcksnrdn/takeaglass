@@ -145,6 +145,68 @@ body {
   border-radius: 4px;
 }
 
+/* Wordmark: the water line in the tumbler drifts, and sloshes on hover. */
+@keyframes tumbler-wave {
+  to {
+    transform: translateX(12px);
+  }
+}
+
+.tumbler-wave {
+  animation: tumbler-wave 3.6s linear infinite;
+}
+
+:is(a, button):hover .tumbler-wave,
+.group\/wordmark:hover .tumbler-wave {
+  animation-duration: 1.1s;
+}
+
+/* Hero bubbles: rise on the wrapper, sway + fade on the glass itself. */
+@keyframes bubble-rise {
+  from {
+    transform: translate3d(0, 30px, 0);
+  }
+  to {
+    transform: translate3d(0, calc(-100svh - 80px), 0);
+  }
+}
+
+@keyframes bubble-sway {
+  0%,
+  100% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  8%,
+  85% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(var(--sway));
+  }
+}
+
+@keyframes bubble-pop {
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.bubble-rise {
+  animation: bubble-rise var(--duration) linear var(--delay) infinite;
+}
+
+.bubble-sway {
+  animation: bubble-sway var(--duration, 20s) ease-in-out infinite;
+  animation-duration: inherit;
+  animation-delay: inherit;
+}
+
+.bubble-pop {
+  animation: bubble-pop 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
 /* Hero stage: glass surfaces settle in when switching tabs. */
 @keyframes stage-in {
   from {
@@ -163,6 +225,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .tumbler-wave {
+    animation: none;
+  }
+
   .stage-in {
     animation: none;
   }

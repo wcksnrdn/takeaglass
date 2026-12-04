@@ -2,55 +2,83 @@
 
 import { LiquidGlass } from "@takeaglass/react";
 import { GitHubIcon } from "@/components/ui/icons";
-import { Logo } from "@/components/ui/logo";
+import { Wordmark } from "@/components/ui/wordmark";
 import { site } from "@/config/site";
+import { useActiveSection } from "@/hooks/use-active-section";
+import { useScrolled } from "@/hooks/use-scrolled";
+import { MobileMenu } from "./mobile-menu";
+import { NavLinks, type NavLink } from "./nav-links";
 
-const links = [
-  { href: "#components", label: "Components" },
-  { href: "#playground", label: "Playground" },
-  { href: "#how", label: "How it works" },
-  { href: "#install", label: "Install" },
+const links: readonly NavLink[] = [
+  { id: "components", label: "Components" },
+  { id: "playground", label: "Playground" },
+  { id: "how", label: "How it works" },
+  { id: "install", label: "Install" },
 ];
+const sectionIds = links.map((l) => l.id);
 
+const island = { radius: 999, blur: 3, tint: "rgba(16,16,18,0.42)" } as const;
+
+/**
+ * Three separate glass islands. At the top of the page they sit apart across
+ * the width; once you scroll they drift together into one cluster. Only their
+ * positions animate — never their size — so the glass is not re-rendered.
+ */
 export function SiteHeader() {
+  const scrolled = useScrolled();
+  const active = useActiveSection(sectionIds);
+
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4">
-      <LiquidGlass
-        as="nav"
-        aria-label="Main"
-        radius={999}
-        bezel={18}
-        refraction={22}
-        blur={3}
-        tint="rgba(18, 18, 20, 0.35)"
-        className="pointer-events-auto flex h-14 w-full max-w-3xl items-center gap-1 pl-5 pr-2"
+    <header className="pointer-events-none fixed inset-x-0 top-4 z-50 px-4">
+      <div
+        className={`relative mx-auto grid grid-cols-[1fr_auto] items-center gap-3 transition-[max-width] duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] md:grid-cols-[1fr_auto_1fr] ${
+          scrolled ? "max-w-[50rem]" : "max-w-6xl"
+        }`}
       >
-        <a href="#top" className="mr-auto flex items-center gap-2 text-[15px] font-medium tracking-tight">
-          <Logo />
-          {site.name}
-        </a>
-        <div className="hidden items-center sm:flex">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="rounded-full px-3 py-2 text-sm text-muted transition-colors hover:text-foreground"
-            >
-              {l.label}
-            </a>
-          ))}
-        </div>
-        <a
-          href={site.repo}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub repository"
-          className="ml-1 flex h-9 items-center gap-2 rounded-full px-3 text-sm text-muted transition-colors hover:bg-white/5 hover:text-foreground"
+        <LiquidGlass
+          as="a"
+          href="#top"
+          aria-label={`${site.name}, back to top`}
+          bezel={16}
+          refraction={20}
+          glow
+          className="pointer-events-auto flex h-12 items-center justify-self-start pr-5 pl-4"
+          {...island}
         >
-          <GitHubIcon size={16} />
-          <span className="hidden sm:inline">GitHub</span>
-        </a>
-      </LiquidGlass>
-    </div>
+          <Wordmark />
+        </LiquidGlass>
+
+        <LiquidGlass
+          as="nav"
+          aria-label="Main"
+          bezel={16}
+          refraction={20}
+          className="pointer-events-auto hidden h-12 items-center p-1.5 md:flex"
+          {...island}
+        >
+          <NavLinks links={links} active={active} />
+        </LiquidGlass>
+
+        <div className="pointer-events-auto flex items-center gap-2 justify-self-end">
+          <LiquidGlass
+            as="a"
+            href={site.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub repository"
+            bezel={14}
+            refraction={16}
+            glow
+            className="lg-press grid size-12 place-items-center text-muted transition-colors hover:text-foreground"
+            {...island}
+          >
+            <GitHubIcon size={18} />
+          </LiquidGlass>
+          <div className="md:hidden">
+            <MobileMenu links={links} active={active} />
+          </div>
+        </div>
+      </div>
+    </header>
   );
 }

@@ -21,14 +21,14 @@ const tabs = (Object.keys(scenes) as Tab[]).map((value) => ({ value, label: scen
 const lens = { blur: 0, chromatic: 0.12, specular: 1, saturation: 1.2, tint: "rgba(255,255,255,0.03)" } as const;
 
 /** The product, in context: a few glass surfaces over a calm wallpaper. */
-export function HeroStage() {
+export function InterfaceStage() {
   const [tab, setTab] = useState<Tab>("home");
   const { Scene, tabTint } = scenes[tab];
   const supported = useSvgBackdropSupport();
   const mounted = useMounted();
 
   return (
-    <figure className="mx-auto mt-16 w-full max-w-6xl sm:mt-20">
+    <figure className="mx-auto mt-14 w-full max-w-6xl">
       <div className="relative isolate h-[500px] overflow-hidden rounded-[28px] text-white ring-1 ring-white/10 shadow-[0_50px_120px_-50px_rgba(0,0,0,0.9)] sm:h-[clamp(520px,56vw,660px)]">
         {/* every wallpaper stays mounted so switching tabs is a crossfade, not a flash */}
         {(Object.keys(scenes) as Tab[]).map((key) => (
