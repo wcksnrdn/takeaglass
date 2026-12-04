@@ -4,6 +4,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Wait a week before proposing a new release: hijacked versions are
+    # usually caught and pulled within days. Security updates skip this.
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 10
     groups:
       next-react:
@@ -15,3 +19,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Wait a week before proposing a new release: hijacked versions are
+    # usually caught and pulled within days. Security updates skip this.
+    cooldown:
+      default-days: 7

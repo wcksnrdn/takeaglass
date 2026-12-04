@@ -13,6 +13,7 @@
   <a href="https://www.npmjs.com/package/@takeaglass/react"><img alt="npm" src="https://img.shields.io/npm/v/@takeaglass/react?style=flat-square&label=npm&labelColor=111&color=333" /></a>
   <a href="https://github.com/wcksnrdn/takeaglass/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/wcksnrdn/takeaglass/ci.yml?branch=main&style=flat-square&label=ci&labelColor=111&color=333" /></a>
   <img alt="Types included" src="https://img.shields.io/npm/types/@takeaglass/react?style=flat-square&labelColor=111&color=333" />
+  <a href="https://scorecard.dev/viewer/?uri=github.com/wcksnrdn/takeaglass"><img alt="OpenSSF Scorecard" src="https://img.shields.io/ossf-scorecard/github.com/wcksnrdn/takeaglass?style=flat-square&label=scorecard&labelColor=111&color=333" /></a>
   <a href="./LICENSE"><img alt="MIT license" src="https://img.shields.io/npm/l/@takeaglass/react?style=flat-square&labelColor=111&color=333" /></a>
 </p>
 
