@@ -33,6 +33,6 @@
     "prettier": "^3.10.1",
     "publint": "^0.3.25",
     "turbo": "^2.11.13",
-    "typescript": "^5"
+    "typescript": "^7"
   }
 }
