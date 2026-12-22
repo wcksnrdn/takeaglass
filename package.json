@@ -28,7 +28,7 @@
     "lint:packages": "publint packages/core && publint packages/react && attw --pack packages/core --profile esm-only && attw --pack packages/react --profile esm-only"
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "^0.18.5",
+    "@arethetypeswrong/cli": "^0.18.6",
     "@changesets/cli": "^3.1.0",
     "prettier": "^3.10.1",
     "publint": "^0.3.25",
